@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assessment Portal</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <strong>Assessment Portal</strong>
+  <nav id="nav" hidden>
+    <span id="who"></span>
+    <button class="ghost" id="homeBtn">My assessments</button>
+    <button class="ghost" id="adminBtn" hidden>Admin</button>
+    <button class="ghost" id="out">Log out</button>
+  </nav>
+</header>
+<div id="toast" role="alert" hidden></div>
+
+<main>
+  <section id="v-auth" class="card narrow">
+    <div class="tabs">
+      <button class="on" data-act="authtab" data-t="login">Log in</button>
+      <button data-act="authtab" data-t="reg">Register</button>
+    </div>
+    <form id="login">
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+      <button class="primary">Log in</button>
+    </form>
+    <form id="reg" hidden>
+      <label>Full name (shown on your certificate)<input name="name" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Password (6+ characters)<input type="password" name="password" minlength="6" required autocomplete="new-password"></label>
+      <button class="primary">Create account</button>
+    </form>
+  </section>
+
+  <section id="v-home" hidden>
+    <h1>My assessments</h1>
+    <div id="assigned" class="grid"></div>
+    <h2>Attempt history</h2>
+    <div id="history"></div>
+  </section>
+
+  <section id="v-quiz" class="card" hidden>
+    <div class="top"><span class="meta" id="prog"></span><span class="timer" id="timer" role="timer">00:00</span></div>
+    <div class="bar"><i id="fill"></i></div>
+    <h2 id="qtext"></h2>
+    <div id="opts"></div>
+    <div class="nav"><button class="ghost" id="prev">Previous</button><button class="primary" id="next">Next question</button></div>
+  </section>
+  <div class="banner" id="warn" role="alert" hidden>5 minutes left. Work faster to finish all questions.</div>
+
+  <section id="v-result" hidden></section>
+
+  <section id="v-admin" hidden>
+    <h1>Administrator dashboard</h1>
+    <div class="tabs" id="atabs">
+      <button data-act="admin" data-t="overview">Overview</button>
+      <button data-act="admin" data-t="students">Students</button>
+      <button data-act="admin" data-t="attempts">Attempts</button>
+      <button data-act="admin" data-t="assessments">Assessments</button>
+    </div>
+    <div id="apanel"></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
